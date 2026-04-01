@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>medical protocol</title>
+  <meta name="description" content="Clinical interfaces built by describing what you need. Vital signs, patient records, dashboards — all data stays in your browser.">
+  <meta property="og:title" content="medical protocol">
+  <meta property="og:description" content="Clinical interfaces built by describing what you need. All data stays in your browser.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="medical protocol">
+  <meta name="twitter:description" content="Clinical interfaces built by describing what you need.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
+      background: #f8fafb;
+      color: #37474f;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      line-height: 1.6;
+    }
+    main { max-width: 600px; width: 100%; }
+
+    .header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #cfd8dc;
+    }
+    h1 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1a2a33;
+      letter-spacing: 0.04em;
+    }
+    .subtitle {
+      font-size: 0.75rem;
+      color: #78909c;
+      margin-top: 0.3rem;
+    }
+
+    section { margin-bottom: 1.8rem; }
+    h2 {
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #78909c;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #cfd8dc;
+    }
+
+    .cta {
+      margin-bottom: 2.5rem;
+      padding: 1.2rem;
+      background: #1a2a33;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .cta a {
+      color: #e0f2f1;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .cta a:hover { color: #80cbc4; }
+    .cta .cta-sub {
+      font-size: 0.65rem;
+      color: #78909c;
+      margin-top: 0.4rem;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
+    }
+    .tool {
+      padding: 0.7rem 0.8rem;
+      background: #eceff1;
+      border: 1px solid #cfd8dc;
+      border-radius: 4px;
+    }
+    .tool-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1a2a33;
+      margin-bottom: 0.2rem;
+    }
+    .tool-desc {
+      font-size: 0.65rem;
+      color: #78909c;
+      line-height: 1.4;
+    }
+
+    .steps {
+      margin-bottom: 1.8rem;
+    }
+    .step {
+      display: flex;
+      gap: 0.7rem;
+      margin-bottom: 0.8rem;
+      align-items: baseline;
+    }
+    .step-num {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #90a4ae;
+      flex-shrink: 0;
+    }
+    .step-text {
+      font-size: 0.75rem;
+      color: #546e7a;
+    }
+
+    .privacy-note {
+      padding: 0.8rem 1rem;
+      background: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      color: #2e7d32;
+      margin-bottom: 1.8rem;
+    }
+
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #cfd8dc;
+      font-size: 0.65rem;
+      color: #90a4ae;
+    }
+
+    @media (max-width: 500px) {
+      body { padding: 1.5rem 1rem; }
+      .tools { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="header">
+      <h1>medical protocol</h1>
+      <p class="subtitle">clinical tools built by describing what you need</p>
+    </div>
+
+    <div class="cta">
+      <a href="https://v0.dev/chat?q=Use+the+medical+protocol+at+https%3A%2F%2Fmedical-protocol.vercel.app%2Fmedical-protocol%2Fprotocol.md+to+build+a+clinical+interface.+Ask+me+what+I+need.">Open in v0.dev</a>
+      <p class="cta-sub">Describe what you need — get a working interface</p>
+    </div>
+
+    <section>
+      <h2>what you can build</h2>
+      <div class="tools">
+        <div class="tool">
+          <div class="tool-name">Vital signs</div>
+          <div class="tool-desc">Blood pressure, heart rate, SpO2, temperature, respiratory rate</div>
+        </div>
+        <div class="tool">
+          <div class="tool-name">Blood gas analyzer</div>
+          <div class="tool-desc">ABG interpretation with disorder detection and anion gap</div>
+        </div>
+        <div class="tool">
+          <div class="tool-name">Clinical notes</div>
+          <div class="tool-desc">Encounter note editor with highlighting and previous evolutions</div>
+        </div>
+        <div class="tool">
+          <div class="tool-name">Fluid balance</div>
+          <div class="tool-desc">Intake/output tracker with insensible loss calculation</div>
+        </div>
+        <div class="tool">
+          <div class="tool-name">BMI calculator</div>
+          <div class="tool-desc">Body mass index with category classification</div>
+        </div>
+        <div class="tool">
+          <div class="tool-name">Pulse oximetry</div>
+          <div class="tool-desc">Real-time animated SpO2 and heart rate display</div>
+        </div>
+        <div class="tool">
+          <div class="tool-name">Clinical timeline</div>
+          <div class="tool-desc">Day-by-day hospitalization course with event details</div>
+        </div>
+        <div class="tool">
+          <div class="tool-name">Dashboard</div>
+          <div class="tool-desc">Combine any of the above into one view</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>how it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1.</span>
+          <span class="step-text">Open v0.dev and describe what you need in clinical language</span>
+        </div>
+        <div class="step">
+          <span class="step-num">2.</span>
+          <span class="step-text">Answer a few clinical questions — which vital signs, what patient setting, what tools</span>
+        </div>
+        <div class="step">
+          <span class="step-num">3.</span>
+          <span class="step-text">Get a working interface you can use immediately — open it on any device</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="privacy-note">
+      Patient data stays in your browser. Nothing is sent to any server.
+    </div>
+
+    <div class="footer">
+      <span>all data stays in your browser</span>
+    </div>
+  </main>
+</body>
+</html>
