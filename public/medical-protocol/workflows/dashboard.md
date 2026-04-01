@@ -48,11 +48,25 @@ Do NOT ask about:
 
 ## Phase 2: Build
 
-Build a dashboard page that combines the selected blocks in a responsive grid layout.
+**Install every selected component from the registry.** For each component the doctor chose, fetch its registry JSON from the URL above. Use the installed components as-is — do not rewrite or rebuild any component logic.
+
+After installation, import the components. Exact import paths for each component:
+```tsx
+import VitalSigns from "@/components/vital-signs/vital-signs";
+import ClinicalNotes from "@/components/clinical-notes/clinical-notes";
+import AcidBase from "@/components/acid-base/acid-base";
+import BMICalculator from "@/components/bmi/bmi-calculator";
+import WaterBalanceCalculator from "@/components/water-balance/water-balance";
+import PulseOximetry from "@/components/telemonitoring/pulse-oximetry/pulse-oximetry";
+import Timeline from "@/components/timeline/timeline";
+```
+
+Build only the dashboard page that imports and renders the selected components in a responsive grid layout.
 
 - Include a header with the clinic/dashboard name.
 - Arrange selected blocks in a responsive grid — smaller widgets (acid-base, BMI, water-balance) work well grouped together; the timeline works best as a full-width section or sidebar.
-- See `COMPOSITION.md` for patterns on combining components, data flow between blocks, and overflow-visible gotchas.
+- Read `manifest.json` for each component's props, types, and data flow direction.
+- Read `COMPOSITION.md` for patterns on combining components, data flow between blocks, and overflow-visible gotchas.
 
 All layout decisions are yours. Optimize for clinical usability.
 

@@ -26,7 +26,14 @@ Do NOT ask about:
 
 ## Phase 2: Build
 
-Build a page that includes the BMI calculator. Use a clean layout with proper spacing.
+**Install the component from the registry URL above.** Fetch the registry JSON — it contains the full source code. Use the installed component as-is — do not rewrite or rebuild any component logic.
+
+After installation, import the component:
+```tsx
+import BMICalculator from "@/components/bmi/bmi-calculator";
+```
+
+Build only the page that imports and renders the component. Use a clean layout with proper spacing.
 
 All layout and architecture decisions are yours. Do not ask the doctor.
 

@@ -19,8 +19,8 @@ Ask the doctor about their encounter note needs:
 - If **persistence enabled**: Ask "Should notes be organized by visit date?" (Default: yes)
 
 Do NOT ask about:
-- Database setup (use localStorage for MVP)
-- Authentication (not in MVP scope)
+- Database setup (always use localStorage — never use a database)
+- Authentication (not in scope)
 - Layout or design preferences (you decide)
 - Technical integrations
 
@@ -28,10 +28,17 @@ Do NOT ask about:
 
 ## Phase 2: Build
 
-Build a page that includes the clinical notes editor. The clinical-notes component includes its own page structure.
+**Install the component from the registry URL above.** Fetch the registry JSON — it contains the full source code. Use the installed component as-is — do not rewrite or rebuild any component logic.
 
-- Ensure all imports resolve correctly.
-- See `COMPOSITION.md` for patterns on combining clinical notes with other components.
+After installation, import the component:
+```tsx
+import ClinicalNotes from "@/components/clinical-notes/clinical-notes";
+```
+
+The clinical-notes component includes its own page structure. Build only the page that imports and renders it.
+
+- Read `manifest.json` for the component's structure, shadcn dependencies, and external component dependencies (water-balance, acid-base, bmi).
+- Read `COMPOSITION.md` for patterns on combining clinical notes with other components.
 
 All layout and architecture decisions are yours. Do not ask the doctor.
 

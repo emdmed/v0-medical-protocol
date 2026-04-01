@@ -30,16 +30,25 @@ Ask: "Would you like alerts when readings fall outside normal ranges?" (Default:
 Do NOT ask about:
 - Layout preferences (you decide)
 - Color schemes (use clinical defaults)
-- Data storage (use local state for MVP)
+- Data storage (always use localStorage — never use a database)
 
 ---
 
 ## Phase 2: Build
 
-Build a page that includes the vital signs monitor. Use a clean layout with proper spacing.
+**Install the component from the registry URL above.** Fetch the registry JSON — it contains the full source code. Use the installed component as-is — do not rewrite or rebuild any component logic.
+
+After installation, import the component:
+```tsx
+import VitalSigns from "@/components/vital-signs/vital-signs";
+import type { IVitalSignsData } from "@/components/vital-signs/types/vital-signs";
+```
+
+Build only the page that imports and renders the component. Use a clean layout with proper spacing.
 
 - If the doctor only wants specific vital signs (not all five), conditionally render only the requested signs.
-- See `COMPOSITION.md` for patterns on combining vital signs with other components.
+- Read `manifest.json` for available props (`editable`, `useFahrenheit`, `assistant`, `border`, `onData`).
+- Read `COMPOSITION.md` for patterns on combining vital signs with other components.
 
 All layout and architecture decisions are yours. Do not ask the doctor.
 

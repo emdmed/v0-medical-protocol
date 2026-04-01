@@ -26,14 +26,14 @@ Do NOT ask about:
 Silently determine which parts need to change:
 
 1. **Check what components are already in use** in the current project
-2. **Read the component documentation** to understand its props, usage, and integration points before making changes.
+2. **Read the installed component's source code** before modifying anything — understand its internal structure, hooks, and data flow. Also check `manifest.json` for the component's props, types, files list, and shadcn dependencies.
 3. **If the doctor requests a component that isn't included yet**, add it from the registry:
    ```
    https://v0-medical-protocol.vercel.app/medical-protocol/r/{component-name}.json
    ```
 4. **If the doctor requests a feature that doesn't exist as a registry component** (e.g., a medication tracker, lab results viewer, scheduling system), build it from scratch:
    - Follow the patterns established in the existing project code
-   - Use the same state management approach (localStorage for persistence if enabled)
+   - Always use localStorage for data persistence — never use a database
    - Include clinical validation where applicable
 
 ---

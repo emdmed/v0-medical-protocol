@@ -27,10 +27,19 @@ Do NOT ask about:
 
 ## Phase 2: Build
 
-Build a page that includes the blood gas analyzer. Use a clean layout with proper spacing.
+**Install the component from the registry URL above.** Fetch the registry JSON — it contains the full source code. Use the installed component as-is — do not rewrite or rebuild any component logic.
 
-- Provide an `onData` callback that can be used to display or store results.
-- See `COMPOSITION.md` for patterns on combining acid-base with other components.
+After installation, import the component:
+```tsx
+import AcidBase from "@/components/acid-base/acid-base";
+import type { Result } from "@/components/acid-base/types/interfaces";
+```
+
+Build only the page that imports and renders the component. Use a clean layout with proper spacing.
+
+- Provide an `onData` callback that can be used to display or store results. Note: `onData` fires with `null` on mount — guard against it.
+- Read `manifest.json` for available props.
+- Read `COMPOSITION.md` for patterns on combining acid-base with other components.
 
 All layout and architecture decisions are yours. Do not ask the doctor.
 

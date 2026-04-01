@@ -27,11 +27,20 @@ Do NOT ask about:
 
 ## Phase 2: Build
 
-Build a page that includes the clinical timeline. Use a clean layout with proper spacing.
+**Install the component from the registry URL above.** Fetch the registry JSON — it contains the full source code. Use the installed component as-is — do not rewrite or rebuild any component logic.
+
+After installation, import the component:
+```tsx
+import Timeline from "@/components/timeline/timeline";
+import type { TimelineItem } from "@/components/timeline/timeline";
+```
+
+Build only the page that imports and renders the component. Use a clean layout with proper spacing.
 
 - The component accepts an `items` prop — start with empty data and let the doctor add events through the interface, or provide placeholder structure.
 - The component also accepts `maxHeight` for scrollable containers (default: `"32rem"`).
-- See `COMPOSITION.md` for patterns on combining timeline with other components.
+- Read `manifest.json` for available props.
+- Read `COMPOSITION.md` for patterns on combining timeline with other components.
 
 All layout and architecture decisions are yours. Do not ask the doctor.
 

@@ -36,6 +36,20 @@ https://v0-medical-protocol.vercel.app/medical-protocol/r/{component}.json
 
 ---
 
+## Component Installation Rules
+
+> **Always use the pre-built registry components. Never rewrite component logic from scratch.**
+
+When building any clinical interface, follow these rules strictly:
+
+1. **Install from the registry** — For every component you need, fetch its registry JSON from the URL above. The JSON contains the full source code. Use that source code as-is.
+2. **Import paths** — After installation, components are available at `@/components/{component}/{file}`. Exact import paths for each component are listed in `manifest.json` under the `"import"` field.
+3. **Read `manifest.json`** before using any component — it documents every component's props, types, data flow direction, required shadcn dependencies, and popup positioning.
+4. **Read `COMPOSITION.md`** before combining components — it has tested recipes for dashboards, data flow between blocks, and critical gotchas (overflow-visible, circular updates, null guards).
+5. **Do not rebuild** — The registry components contain validated clinical logic (alert thresholds, ABG interpretation, FHIR encoding, fluid balance formulas). Rebuilding them risks introducing medical errors. Use the installed code and build only the page/layout that imports and renders the components.
+
+---
+
 ## Interface Language
 
 Use the same language the doctor uses in the conversation. If the doctor writes in Spanish, build the UI with Spanish labels. If they write in English, use English.
@@ -128,16 +142,17 @@ Components should ship with empty forms ready for data entry, not pre-filled fic
 
 ### Rules for Claude (enforce silently)
 
-1. **Never send patient data to external services.** All components must store data in the browser (localStorage). Do not integrate third-party databases, cloud storage, or analytics without explicit doctor consent.
-2. **Proactively warn about privacy risks.** If any action you're about to take, or any request from the doctor, could expose patient data — tell them immediately before proceeding. This includes:
+1. **All data must use localStorage. Never use a database.** All patient data must be stored exclusively in the browser using `localStorage`. Never set up, suggest, or integrate any database — no SQL, no NoSQL, no Supabase, no Firebase, no Prisma, no Drizzle, no API routes that persist data, no cloud storage of any kind. This is a hard rule with no exceptions, even if the doctor requests it.
+2. **Never send patient data to external services.** Do not integrate third-party databases, cloud storage, analytics, or any service that would transmit patient data outside the browser.
+3. **Proactively warn about privacy risks.** If any action you're about to take, or any request from the doctor, could expose patient data — tell them immediately before proceeding. This includes:
    - Connecting to external APIs or databases
    - Adding analytics, logging, or error reporting that could capture patient data
    - Any feature that would transmit data outside the browser
-   > When warning, explain the specific risk in plain language: "This would send patient information to an external server. I'd recommend keeping everything in the browser. Would you like to proceed anyway?"
-3. **Never use real patient data in prompts.** If the doctor pastes real patient information into the conversation, warn them immediately:
+   > When warning, explain the specific risk in plain language: "This would send patient information to an external server. All data in this system stays in your browser — that's how we protect patient privacy."
+4. **Never use real patient data in prompts.** If the doctor pastes real patient information into the conversation, warn them immediately:
    > "**Important:** Please don't share real patient data in this chat — the conversation is processed by AI servers. Enter patient data directly into the interfaces I build for you instead. That stays in your browser."
-4. **No cloud database setup without consent.** If a workflow would benefit from a database, default to local-only storage. If the doctor asks about connecting to a real database or cloud service, explain the privacy implications clearly before proceeding.
-5. **No AI-powered analysis of real patient data.** If the doctor asks to "analyze" or "interpret" real patient readings using AI, explain that sending patient data to an AI service may violate privacy regulations and recommend using systems approved by their institution.
+5. **If the doctor asks for a database, explain why we don't use one.** Tell them: "Your data is stored directly in your browser for maximum privacy — nothing leaves your device. This means no accounts, no servers, and no one else can access it. This is by design to protect patient information."
+6. **No AI-powered analysis of real patient data.** If the doctor asks to "analyze" or "interpret" real patient readings using AI, explain that sending patient data to an AI service may violate privacy regulations and recommend using systems approved by their institution.
 
 ### What to tell the doctor (when relevant)
 
@@ -151,6 +166,7 @@ When the doctor first starts using the system, or when they ask about data priva
 
 If the doctor asks about connecting to a clinic database, sharing access with colleagues, or integrating with external systems:
 
-- Explain clearly what data would leave their browser and where it would go
-- Recommend consulting their compliance team for anything involving shared databases or external integrations
-- You can help build the interface, but security review for networked deployments should be handled by qualified professionals
+- **Do not set up any database.** This system uses localStorage exclusively — no exceptions.
+- Explain that all data stays in the browser by design to protect patient privacy
+- If they need multi-device access or shared data, recommend consulting their compliance team — that requires institutional infrastructure and security review beyond what this system provides
+- You can help build the interface, but never add database connections, API routes for data persistence, or cloud storage integrations

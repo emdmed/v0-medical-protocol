@@ -155,7 +155,43 @@ function AssessmentForm({ onSubmit }: { onSubmit: (data: PatientAssessment) => v
   - **AcidBase**: result popup (`absolute bottom-15 left-0`, above inputs)
   - Components that use shadcn portals (Timeline Popover, ClinicalNotes AlertDialog/Drawer/Select) do NOT need this fix — portals render outside the DOM tree.
 
-- **VitalSigns circular updates**: If your parent passes `data` and listens to `onData`, don't re-pass the same data back down in a useEffect loop. The hook uses ref-based dedup internally, but external effect chains can still infinite-loop.
+- **VitalSigns circular updates**: If your parent both passes `data` and listens to `onData`, you can create an infinite render loop. Use one of these patterns:
+
+  **SAFE — one-way data flow (recommended when you don't need to push external data in):**
+  ```tsx
+  const [vitals, setVitals] = useState<IVitalSignsData | null>(null);
+  <VitalSigns onData={(data) => setVitals(data)} editable />
+  // Parent reads vitals but never passes them back down — no loop possible.
+  ```
+
+  **UNSAFE — bidirectional without guard (causes infinite loop):**
+  ```tsx
+  const [vitals, setVitals] = useState<IVitalSignsData | null>(null);
+  <VitalSigns data={vitals} onData={(data) => setVitals(data)} />
+  // onData sets state → re-render → new data prop → onData fires again → loop!
+  ```
+
+  **SAFE — bidirectional with ref guard (use when you need to push external data in):**
+  ```tsx
+  const [vitals, setVitals] = useState<IVitalSignsData | null>(null);
+  const vitalsFromChild = useRef<IVitalSignsData | null>(null);
+
+  <VitalSigns
+    data={vitals}
+    onData={(data) => {
+      vitalsFromChild.current = data;
+      setVitals(data);
+    }}
+  />
+
+  // When setting vitals from an external source (e.g., loading saved data),
+  // skip if the value came from the child's own onData:
+  useEffect(() => {
+    if (externalData && externalData !== vitalsFromChild.current) {
+      setVitals(externalData);
+    }
+  }, [externalData]);
+  ```
 
 - **AcidBase fires onData(null) on mount**: Guard against null in your handler — it fires immediately before any user input.
 

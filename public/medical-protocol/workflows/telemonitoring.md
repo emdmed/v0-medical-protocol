@@ -27,11 +27,20 @@ Do NOT ask about:
 
 ## Phase 2: Build
 
-Build a page that includes the pulse oximetry monitor. Use a clean layout with proper spacing.
+**Install the component from the registry URL above.** Fetch the registry JSON — it contains the full source code. Use the installed component as-is — do not rewrite or rebuild any component logic.
+
+After installation, import the component:
+```tsx
+import PulseOximetry from "@/components/telemonitoring/pulse-oximetry/pulse-oximetry";
+import PulseOximetrySimulator from "@/components/telemonitoring/pulse-oximetry/pulse-oximetry-simulator";
+```
+
+Build only the page that imports and renders the component. Use a clean layout with proper spacing.
 
 - Use `PulseOximetrySimulator` for demo/preview mode with animated readings, or `PulseOximetry` for integration with actual data sources (pass `bpm`, `spo2`, `isBeating` props).
 - For the simulator, provide reasonable default ranges (e.g., `minBpm={60}`, `maxBpm={100}`, `minSpo2={94}`, `maxSpo2={99}`).
-- See `COMPOSITION.md` for patterns on combining telemonitoring with other components.
+- Read `manifest.json` for available props.
+- Read `COMPOSITION.md` for patterns on combining telemonitoring with other components.
 
 All layout and architecture decisions are yours. Do not ask the doctor.
 

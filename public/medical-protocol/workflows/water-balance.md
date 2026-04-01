@@ -27,9 +27,17 @@ Do NOT ask about:
 
 ## Phase 2: Build
 
-Build a page that includes the fluid balance tracker. Use a clean layout with proper spacing.
+**Install the component from the registry URL above.** Fetch the registry JSON — it contains the full source code. Use the installed component as-is — do not rewrite or rebuild any component logic.
 
-- See `COMPOSITION.md` for patterns on combining water balance with other components.
+After installation, import the component:
+```tsx
+import WaterBalanceCalculator from "@/components/water-balance/water-balance";
+```
+
+Build only the page that imports and renders the component. Use a clean layout with proper spacing.
+
+- Read `manifest.json` for available props (`data` with weight, intake, output fields).
+- Read `COMPOSITION.md` for patterns on combining water balance with other components.
 
 All layout and architecture decisions are yours. Do not ask the doctor.
 
