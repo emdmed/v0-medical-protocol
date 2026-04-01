@@ -2,9 +2,7 @@
   "rewrites": [
     { "source": "/install", "destination": "/install.md" }
   ],
-  "redirects": [
-    { "source": "/doctors", "destination": "/", "statusCode": 301 }
-  ],
+  "redirects": [],
   "headers": [
     {
       "source": "/medical-protocol/(.*)",

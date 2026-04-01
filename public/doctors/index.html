@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">Medical Protocol — For Doctors</title>
   <meta name="description" data-i18n-content="meta.description" content="Clinical tools built by describing what you need — vital signs, patient records, ABG analyzers, dashboards. No coding, no cloud. All data stays on your computer.">
+  <meta property="og:title" content="Medical Protocol — For Doctors">
+  <meta property="og:description" content="Clinical interfaces built by describing what you need. All data stays on your computer.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Medical Protocol — For Doctors">
+  <meta name="twitter:description" content="Clinical tools built by describing what you need.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,24 +20,19 @@
     html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
     :root {
-      --bg: #0f1d2e;
-      --bg-alt: #091525;
-      --card: rgba(255,255,255,0.06);
-      --card-alt: rgba(255,255,255,0.04);
-      --card-border: rgba(255,255,255,0.12);
-      --text: #ffffff;
-      --text-muted: rgba(255,255,255,0.65);
-      --text-dim: #5a6e82;
-      --accent: #1a9e8f;
-      --accent-hover: #22b8a7;
-      --green: #6ee7b7;
-      --white: #f9fafb;
-      --blue: #2b7fc3;
-      --yellow: #e5a100;
+      --bg: #000;
+      --bg-alt: #0a0a0a;
+      --card: rgba(255,255,255,0.03);
+      --card-border: rgba(255,255,255,0.08);
+      --text: #ededed;
+      --text-muted: #888;
+      --text-dim: #444;
+      --accent: #fff;
+      --accent-hover: rgba(255,255,255,0.8);
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -40,506 +41,426 @@
 
     /* ─── Scroll progress ─── */
     .scroll-progress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: var(--accent); z-index: 200; transition: width 0.1s linear;
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: var(--text); z-index: 200; transition: width 0.1s linear;
     }
 
     /* ─── Nav ─── */
     .nav-wrap {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(0,0,0,0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--card-border);
     }
     .nav {
-      max-width: 1280px; margin: 0 auto; padding: 0 40px;
-      display: flex; justify-content: space-between; align-items: center; height: 64px;
+      max-width: 1080px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; height: 56px;
     }
     .nav__brand {
-      font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none;
-      letter-spacing: -0.5px;
+      font-weight: 600; font-size: 15px; color: var(--text); text-decoration: none;
+      letter-spacing: -0.03em;
     }
-    .nav__links { display: flex; gap: 36px; align-items: center; }
+    .nav__links { display: flex; gap: 32px; align-items: center; }
     .nav__link {
-      color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 400;
+      color: var(--text-dim); text-decoration: none; font-size: 14px; font-weight: 400;
       transition: color 0.2s;
     }
     .nav__link:hover { color: var(--text); }
     .nav__cta {
-      background: var(--accent); color: var(--bg); font-size: 14px; font-weight: 500;
-      padding: 12px 24px; border-radius: 12px; text-decoration: none; transition: all 0.2s;
+      color: var(--bg); background: var(--text); font-size: 14px; font-weight: 500;
+      padding: 8px 16px; border-radius: 6px; text-decoration: none; transition: all 0.2s;
     }
     .nav__cta:hover { background: var(--accent-hover); }
     .nav__toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
     .nav__mobile-menu { display: none; }
-    /* Hamburger icon */
-    .hamburger { width: 24px; height: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-    .hamburger span { display: block; height: 2px; background: var(--text-muted); border-radius: 1px; }
+    .hamburger { width: 20px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hamburger span { display: block; height: 1.5px; background: var(--text-muted); border-radius: 1px; }
 
     /* ─── Language switcher ─── */
-    .lang-switch { display: flex; gap: 2px; background: var(--card); border-radius: 8px; padding: 2px; }
-    .lang-btn { background: none; border: none; color: var(--text-muted); font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: all 0.2s; }
-    .lang-btn.active { background: var(--accent); color: var(--bg); }
+    .lang-switch { display: flex; gap: 2px; background: rgba(255,255,255,0.06); border-radius: 6px; padding: 2px; }
+    .lang-btn {
+      background: none; border: none; color: var(--text-dim); font-size: 11px; font-weight: 500;
+      padding: 3px 8px; border-radius: 4px; cursor: pointer; font-family: inherit; transition: all 0.2s;
+    }
+    .lang-btn.active { background: var(--text); color: var(--bg); }
 
     /* ─── Container ─── */
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
 
     /* ─── Hero ─── */
     .hero {
-      min-height: 100vh; display: flex; align-items: flex-end;
-      padding: 0 40px 80px; max-width: 1280px; margin: 0 auto;
-      position: relative; z-index: 1;
+      text-align: center; padding: 10rem 1.5rem 6rem;
+      max-width: 1080px; margin: 0 auto;
     }
-    .hero-bg {
-      position: absolute; top: 0; left: 0; right: 0; height: 100vh; z-index: 0;
-      overflow: hidden;
-    }
-    .hero-bg img {
-      width: 100%; height: 100%; object-fit: cover;
-      object-position: 30% center;
-      transform: scaleX(-1) translateX(-250px);
-    }
-    .hero-bg::after {
-      content: ''; position: absolute; inset: 0;
-      background:
-        linear-gradient(to right, var(--bg) 0%, var(--bg) 20%, rgba(15,29,46,0.95) 32%, rgba(15,29,46,0.75) 45%, rgba(15,29,46,0.45) 60%, rgba(15,29,46,0.25) 80%, rgba(15,29,46,0.15) 100%),
-        linear-gradient(to top, var(--bg) 0%, rgba(15,29,46,0.6) 30%, transparent 50%);
-    }
-    .hero__content { padding-top: 160px; position: relative; z-index: 1; }
     .hero__eyebrow {
-      font-size: 15px; font-weight: 400; color: var(--text-muted);
-      margin-bottom: 24px; letter-spacing: -0.3px;
+      font-size: 14px; font-weight: 400; color: var(--text-muted);
+      margin-bottom: 1.5rem; letter-spacing: -0.01em;
     }
     .hero h1 {
-      font-size: clamp(48px, 7.5vw, 110px); font-weight: 500; line-height: 0.9;
-      letter-spacing: -0.05em; color: var(--text); margin-bottom: 40px;
-      max-width: 900px;
+      font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 700; line-height: 1.05;
+      letter-spacing: -0.04em; color: var(--text); margin-bottom: 2rem;
+      max-width: 800px; margin-left: auto; margin-right: auto;
     }
-    .hero h1 em {
-      font-style: normal; color: var(--accent);
-    }
-    .hero__bottom {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 40px; width: 100%;
-    }
+    .hero h1 em { font-style: normal; color: var(--text-dim); }
     .hero__desc {
-      font-size: 16px; color: var(--text-muted); max-width: 400px;
-      line-height: 1.7; font-weight: 400;
+      font-size: 1.1rem; color: var(--text-muted); max-width: 520px;
+      line-height: 1.7; margin: 0 auto 3rem;
     }
     .hero__cta {
-      display: inline-flex; align-items: center; gap: 12px;
-      background: var(--accent); color: var(--bg); font-size: 15px; font-weight: 500;
-      padding: 18px 28px; border-radius: 12px; text-decoration: none;
-      transition: all 0.2s; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--bg); background: var(--text); font-size: 15px; font-weight: 500;
+      padding: 12px 24px; border-radius: 8px; text-decoration: none;
+      transition: all 0.2s;
     }
-    .hero__cta:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .hero__cta:hover { background: var(--accent-hover); }
     .hero__cta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ─── Sections ─── */
-    .section { padding: 120px 0; }
+    .section { padding: 6rem 0; border-top: 1px solid var(--card-border); }
     .section--alt { background: var(--bg-alt); }
     .section-label {
-      font-size: 14px; color: var(--text-muted); margin-bottom: 20px;
-      font-weight: 400; letter-spacing: -0.3px;
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em;
+      color: var(--text-dim); margin-bottom: 1rem; font-weight: 500;
     }
     .section-title {
-      font-size: clamp(32px, 5vw, 60px); font-weight: 500;
-      letter-spacing: -0.04em; line-height: 1; margin-bottom: 20px; color: var(--text);
+      font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 700;
+      letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 1rem; color: var(--text);
     }
     .section-title em { font-style: normal; color: var(--text-dim); }
     .section-desc {
-      font-size: 16px; color: var(--text-muted); max-width: 480px; line-height: 1.7;
+      font-size: 1.05rem; color: var(--text-muted); max-width: 480px; line-height: 1.7;
     }
-    .section-header { margin-bottom: 72px; }
+    .section-header { margin-bottom: 4rem; }
 
-    /* ─── Bento grid: "Our Work" / What gets built ─── */
-    .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    /* ─── Bento grid ─── */
+    .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .bento__featured {
       grid-row: 1 / 3;
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 32px; display: flex; flex-direction: column;
-      justify-content: space-between; min-height: 420px; position: relative; overflow: hidden;
+      border-radius: 12px; padding: 2rem; display: flex; flex-direction: column;
+      justify-content: space-between; min-height: 380px;
     }
     .bento__featured h3 {
-      font-size: 28px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 12px;
+      font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 0.75rem;
     }
-    .bento__featured p { font-size: 15px; color: var(--text-muted); line-height: 1.6; max-width: 320px; }
+    .bento__featured p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; max-width: 320px; }
     .bento__info {
-      background: linear-gradient(135deg, #1a9e8f, #2b7fc3); border-radius: 8px; padding: 32px;
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 2rem;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .bento__info-label {
-      font-size: 13px; color: rgba(255,255,255,0.5); display: flex;
-      justify-content: space-between; align-items: center; margin-bottom: 24px;
+      font-size: 12px; color: var(--text-dim); display: flex;
+      justify-content: space-between; align-items: center; margin-bottom: 1.25rem;
     }
     .bento__info h3 {
-      font-size: clamp(24px, 3vw, 32px); font-weight: 500; color: var(--text);
-      letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem); font-weight: 600; color: var(--text);
+      letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 0.75rem;
     }
-    .bento__info p { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.6; }
-    .dot-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 24px; }
-    .dot-grid span {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: rgba(255,255,255,0.2);
-    }
-    .dot-grid span.active { background: rgba(255,255,255,0.5); }
+    .bento__info p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+    .dot-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 1.25rem; }
+    .dot-grid span { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.08); }
+    .dot-grid span.active { background: rgba(255,255,255,0.25); }
 
     .bento__card {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 28px; transition: border-color 0.3s;
+      border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s;
     }
-    .bento__card:hover { border-color: rgba(255,255,255,0.2); }
-    .bento__card h4 { font-size: 16px; font-weight: 500; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .bento__card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .bento__card:hover { border-color: rgba(255,255,255,0.15); }
+    .bento__card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; letter-spacing: -0.02em; }
+    .bento__card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
 
-    /* ─── Product grid (8-card) ─── */
-    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    /* ─── Product grid ─── */
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .product-card {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 28px; position: relative;
-      transition: border-color 0.3s; overflow: hidden;
+      border-radius: 12px; padding: 1.5rem;
+      transition: border-color 0.2s;
     }
-    .product-card:hover { border-color: rgba(255,255,255,0.2); }
-    .product-card h4 { font-size: 16px; font-weight: 500; margin-bottom: 6px; letter-spacing: -0.02em; }
-    .product-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
-    /* Dot pattern overlay */
-    .product-card__dots {
-      position: absolute; top: 12px; right: 12px;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; opacity: 0.25;
-    }
-    .product-card__dots span { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); }
+    .product-card:hover { border-color: rgba(255,255,255,0.15); }
+    .product-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; letter-spacing: -0.02em; }
+    .product-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
 
-    /* ─── Services (4-col) ─── */
-    .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    /* ─── Services ─── */
+    .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
     .service-card {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 32px 24px; transition: border-color 0.3s;
+      border-radius: 12px; padding: 2rem 1.5rem; transition: border-color 0.2s;
     }
-    .service-card:hover { border-color: rgba(255,255,255,0.2); }
-    .service-card__icon {
-      width: 40px; height: 40px; margin-bottom: 20px; color: var(--text-dim);
-    }
-    .service-card__icon svg { width: 32px; height: 32px; stroke: var(--text-dim); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .service-card:hover { border-color: rgba(255,255,255,0.15); }
+    .service-card__icon { margin-bottom: 1.25rem; }
+    .service-card__icon svg { width: 28px; height: 28px; stroke: var(--text-dim); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .service-card__name {
-      font-size: 15px; font-weight: 500; color: var(--accent); margin-bottom: 8px;
+      font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem;
       letter-spacing: -0.02em;
     }
-    .service-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .service-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
 
-    /* ─── Process section ─── */
-    .process-layout {
-      display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px;
-    }
+    /* ─── Process ─── */
+    .process-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem; }
     .process-visual {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 40px; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; min-height: 400px;
+      border-radius: 12px; padding: 2.5rem; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; min-height: 380px;
       position: relative; overflow: hidden;
     }
     .process-visual__terminal {
       background: var(--bg); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 20px 24px; width: 100%; max-width: 420px;
-      cursor: pointer; position: relative; transition: border-color 0.3s;
+      border-radius: 8px; padding: 1.25rem 1.5rem; width: 100%; max-width: 400px;
+      cursor: pointer; position: relative; transition: border-color 0.2s;
     }
-    .process-visual__terminal:hover { border-color: rgba(255,255,255,0.2); }
-    .process-visual__bar { display: flex; gap: 6px; margin-bottom: 14px; }
-    .process-visual__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--card-border); }
-    .process-visual__line { display: flex; align-items: baseline; gap: 10px; }
-    .process-visual__prompt { color: var(--accent); font-size: 13px; font-family: monospace; }
+    .process-visual__terminal:hover { border-color: rgba(255,255,255,0.15); }
+    .process-visual__bar { display: flex; gap: 6px; margin-bottom: 12px; }
+    .process-visual__dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.1); }
+    .process-visual__line { display: flex; align-items: baseline; gap: 8px; }
+    .process-visual__prompt { color: var(--text-muted); font-size: 13px; font-family: monospace; }
     .process-visual__cmd { font-size: 12px; color: var(--text-muted); font-family: monospace; word-break: break-all; }
     .process-visual__glow {
-      position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%);
-      width: 200px; height: 120px; background: var(--accent); opacity: 0.08;
-      border-radius: 50%; filter: blur(60px); pointer-events: none;
+      position: absolute; bottom: -50px; left: 50%; transform: translateX(-50%);
+      width: 180px; height: 100px; background: #fff; opacity: 0.03;
+      border-radius: 50%; filter: blur(50px); pointer-events: none;
     }
 
-    .process-right { display: flex; flex-direction: column; gap: 8px; }
+    .process-right { display: flex; flex-direction: column; gap: 1rem; }
     .process-header {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 28px 32px;
+      border-radius: 12px; padding: 1.5rem 2rem;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .process-header__title { font-size: 17px; font-weight: 500; color: var(--text-muted); }
-    .process-header__dots { display: flex; gap: 8px; }
+    .process-header__title { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); }
+    .process-header__dots { display: flex; gap: 6px; }
     .process-header__dot {
-      width: 12px; height: 12px; border-radius: 50%;
-      background: var(--card-border); transition: background 0.3s;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
     }
-    .process-header__dot.active { background: var(--accent); }
+    .process-header__dot.active { background: var(--text); }
 
     .process-step {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 32px; flex: 1; transition: border-color 0.3s;
+      border-radius: 12px; padding: 2rem; flex: 1; transition: border-color 0.2s;
     }
-    .process-step:hover { border-color: rgba(255,255,255,0.2); }
-    .process-step h3 {
-      font-size: 22px; font-weight: 500; letter-spacing: -0.03em;
-      margin-bottom: 16px;
-    }
+    .process-step:hover { border-color: rgba(255,255,255,0.15); }
+    .process-step h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
     .process-step h3 span { color: var(--text-dim); }
-    .process-step p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .process-step p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
 
-    .process-metrics {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    }
+    .process-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .process-metric {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 24px; text-align: center;
+      border-radius: 12px; padding: 1.5rem; text-align: center;
     }
     .process-metric__icon {
-      width: 36px; height: 36px; border-radius: 8px; background: var(--accent);
-      display: inline-flex; align-items: center; justify-content: center;
-      margin-bottom: 12px;
+      width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.08);
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;
     }
-    .process-metric__icon svg { width: 18px; height: 18px; fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .process-metric__label { font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
-    .process-metric__value { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; }
+    .process-metric__icon svg { width: 18px; height: 18px; fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .process-metric__label { font-size: 12px; color: var(--text-dim); margin-bottom: 0.25rem; }
+    .process-metric__value { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.02em; }
 
-    /* ─── Privacy / Trust ─── */
-    .trust-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    /* ─── Trust / Privacy ─── */
+    .trust-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
     .trust-card {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 32px; transition: border-color 0.3s;
+      border-radius: 12px; padding: 2rem; transition: border-color 0.2s;
     }
-    .trust-card:hover { border-color: rgba(255,255,255,0.2); }
+    .trust-card:hover { border-color: rgba(255,255,255,0.15); }
     .trust-card__icon {
-      font-size: 24px; margin-bottom: 20px;
-      width: 48px; height: 48px; border-radius: 12px;
+      font-size: 20px; margin-bottom: 1.25rem;
+      width: 44px; height: 44px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
     }
-    .trust-card__icon--green { background: rgba(26,158,143,0.15); }
-    .trust-card__icon--amber { background: rgba(229,161,0,0.12); }
-    .trust-card__icon--blue { background: rgba(43,127,195,0.12); }
-    .trust-card h3 { font-size: 17px; font-weight: 500; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .trust-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .trust-card__icon--green { background: rgba(255,255,255,0.06); }
+    .trust-card__icon--amber { background: rgba(255,255,255,0.06); }
+    .trust-card__icon--blue { background: rgba(255,255,255,0.06); }
+    .trust-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .trust-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
 
     .checklist {
-      list-style: none; margin-top: 48px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px;
-      max-width: 700px;
+      list-style: none; margin-top: 3rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 2.5rem;
+      max-width: 680px;
     }
     .checklist li {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 14px; color: var(--text-muted);
-      padding: 10px 0; border-bottom: 1px solid var(--card-border);
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.9rem; color: var(--text-muted);
+      padding: 0.75rem 0; border-bottom: 1px solid var(--card-border);
     }
     .checklist__dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--green); flex-shrink: 0;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--text); flex-shrink: 0;
     }
 
     /* ─── FAQ ─── */
-    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .faq-card {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 28px; transition: border-color 0.3s;
+      border-radius: 12px; padding: 1.75rem; transition: border-color 0.2s;
     }
-    .faq-card:hover { border-color: rgba(255,255,255,0.2); }
+    .faq-card:hover { border-color: rgba(255,255,255,0.15); }
     .faq-card h4 {
-      font-size: 15px; font-weight: 500; margin-bottom: 10px;
+      font-size: 0.95rem; font-weight: 600; margin-bottom: 0.6rem;
       letter-spacing: -0.02em; color: var(--text);
     }
-    .faq-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+    .faq-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
 
     /* ─── CTA / Onboarding ─── */
-    .cta-section { padding: 140px 0 120px; }
-    .cta-section h2 {
-      font-size: clamp(36px, 5.5vw, 70px); font-weight: 500;
-      letter-spacing: -0.04em; line-height: 0.95; margin-bottom: 20px;
-    }
-    .cta-section h2 em { font-style: normal; color: var(--text-dim); }
-    .cta-section__sub { font-size: 16px; color: var(--text-muted); margin-bottom: 48px; max-width: 500px; line-height: 1.7; }
+    .cta-section { padding: 6rem 0; }
 
     .cta-terminal-card {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 32px; cursor: pointer;
-      transition: border-color 0.3s; position: relative;
+      border-radius: 12px; padding: 2rem; cursor: pointer;
+      transition: border-color 0.2s; position: relative;
     }
-    .cta-terminal-card:hover { border-color: rgba(255,255,255,0.2); }
-    .cta-terminal-card__bar { display: flex; gap: 6px; margin-bottom: 16px; }
-    .cta-terminal-card__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--card-border); }
+    .cta-terminal-card:hover { border-color: rgba(255,255,255,0.15); }
+    .cta-terminal-card__bar { display: flex; gap: 6px; margin-bottom: 1rem; }
+    .cta-terminal-card__dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.1); }
     .cta-terminal-card__cmd {
-      font-family: monospace; font-size: 13px; color: var(--accent);
-      word-break: break-all; padding-right: 36px;
+      font-family: monospace; font-size: 14px; color: var(--text-muted);
+      word-break: break-all; padding-right: 2.5rem;
     }
     .cta-terminal-card .copy-btn {
-      position: absolute; top: 28px; right: 28px;
+      position: absolute; top: 1.5rem; right: 1.5rem;
       background: var(--bg); border: 1px solid var(--card-border);
       border-radius: 8px; padding: 8px; cursor: pointer; transition: all 0.2s;
       display: flex; align-items: center; justify-content: center;
     }
     .cta-terminal-card .copy-btn:hover { border-color: rgba(255,255,255,0.2); }
     .copy-btn svg { width: 14px; height: 14px; stroke: var(--text-dim); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .copy-btn--copied svg { stroke: var(--green); }
+    .copy-btn--copied svg { stroke: var(--text); }
 
     /* Prerequisite card */
     .onboard-prereq {
-      background: linear-gradient(135deg, rgba(26,158,143,0.1), rgba(43,127,195,0.1));
-      border: 1px solid var(--card-border); border-radius: 8px;
-      padding: 28px 32px; margin-bottom: 32px;
-      display: flex; align-items: center; gap: 20px;
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
+      padding: 1.75rem 2rem; margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 1.25rem;
     }
     .onboard-prereq__icon {
-      width: 48px; height: 48px; border-radius: 12px;
-      background: rgba(26,158,143,0.15);
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(255,255,255,0.06);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .onboard-prereq__icon svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .onboard-prereq__text h3 { font-size: 16px; font-weight: 500; margin-bottom: 4px; letter-spacing: -0.02em; }
-    .onboard-prereq__text p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-    .onboard-prereq__text a { color: var(--accent); text-decoration: underline; }
+    .onboard-prereq__icon svg { width: 22px; height: 22px; stroke: var(--text-muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .onboard-prereq__text h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; letter-spacing: -0.02em; }
+    .onboard-prereq__text p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    .onboard-prereq__text a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 
     /* Platform tabs */
-    .platform-tabs {
-      display: flex; gap: 4px; margin-bottom: 0;
-    }
+    .platform-tabs { display: flex; gap: 4px; }
     .platform-tab {
-      background: var(--card-alt); border: 1px solid var(--card-border);
+      background: transparent; border: 1px solid var(--card-border);
       border-bottom: none; border-radius: 8px 8px 0 0;
-      padding: 12px 24px; font-size: 14px; font-weight: 500;
-      color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+      padding: 10px 20px; font-size: 14px; font-weight: 500;
+      color: var(--text-dim); cursor: pointer; transition: all 0.2s;
       font-family: inherit;
     }
     .platform-tab:hover { color: var(--text); }
-    .platform-tab.active {
-      background: var(--card); color: var(--text);
-      border-color: var(--card-border);
-    }
+    .platform-tab.active { background: var(--card); color: var(--text); }
 
     .platform-panel {
       display: none; background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 0 8px 8px 8px; padding: 32px;
+      border-radius: 0 12px 12px 12px; padding: 2rem;
     }
     .platform-panel.active { display: block; }
 
     .platform-step {
-      display: flex; gap: 16px; padding: 16px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; gap: 1rem; padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
     }
     .platform-step:last-child { border-bottom: none; padding-bottom: 0; }
     .platform-step:first-child { padding-top: 0; }
     .platform-step__num {
       width: 28px; height: 28px; border-radius: 8px;
-      background: var(--bg); border: 1px solid var(--card-border);
+      background: rgba(255,255,255,0.06); border: 1px solid var(--card-border);
       display: flex; align-items: center; justify-content: center;
       font-size: 12px; font-weight: 600; color: var(--text-dim); flex-shrink: 0;
-      margin-top: 1px;
     }
     .platform-step__content { flex: 1; }
-    .platform-step__title {
-      font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px;
-    }
-    .platform-step__desc {
-      font-size: 13px; color: var(--text-muted); line-height: 1.6;
-    }
+    .platform-step__title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+    .platform-step__desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
     .platform-step__cmd {
-      display: inline-block; margin-top: 6px; padding: 4px 10px;
+      display: inline-block; margin-top: 0.4rem; padding: 4px 10px;
       background: var(--bg); border: 1px solid var(--card-border);
       border-radius: 6px; font-family: monospace; font-size: 12px;
-      color: var(--accent);
+      color: var(--text-muted);
     }
 
     /* Install command card */
-    .onboard-command { margin-top: 32px; }
-    .onboard-command__label {
-      font-size: 13px; color: var(--text-dim); margin-bottom: 8px; font-weight: 500;
-    }
+    .onboard-command { margin-top: 2rem; }
+    .onboard-command__label { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.5rem; font-weight: 500; }
 
     /* What happens next */
-    .expect-section { margin-top: 48px; }
+    .expect-section { margin-top: 3rem; }
     .expect-section__title {
-      font-size: 18px; font-weight: 500; letter-spacing: -0.02em;
-      margin-bottom: 20px; color: var(--text);
+      font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em;
+      margin-bottom: 1.25rem; color: var(--text);
     }
-    .expect-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    }
+    .expect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .expect-card {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 8px; padding: 24px; transition: border-color 0.3s;
+      border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s;
     }
-    .expect-card:hover { border-color: rgba(255,255,255,0.2); }
+    .expect-card:hover { border-color: rgba(255,255,255,0.15); }
     .expect-card__num {
       display: inline-flex; align-items: center; justify-content: center;
       width: 24px; height: 24px; border-radius: 6px;
-      background: rgba(26,158,143,0.15); color: var(--accent);
-      font-size: 12px; font-weight: 600; margin-bottom: 12px;
+      background: rgba(255,255,255,0.06); color: var(--text-muted);
+      font-size: 12px; font-weight: 600; margin-bottom: 0.75rem;
     }
-    .expect-card h4 {
-      font-size: 15px; font-weight: 500; margin-bottom: 6px; letter-spacing: -0.02em;
-    }
-    .expect-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .expect-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem; letter-spacing: -0.02em; }
+    .expect-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
 
-    /* ─── Disclaimer banner ─── */
+    /* ─── Disclaimer ─── */
     .disclaimer {
-      border-top: 1px solid rgba(217, 169, 56, 0.25);
-      border-bottom: 1px solid rgba(217, 169, 56, 0.25);
-      background: rgba(217, 169, 56, 0.06);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
     }
-    .disclaimer__inner {
-      max-width: 1280px; margin: 0 auto; padding: 0 40px;
-    }
+    .disclaimer__inner { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
     .disclaimer__toggle {
       display: flex; width: 100%; align-items: center; gap: 8px;
       padding: 12px 0; background: none; border: none; cursor: pointer;
-      font-family: inherit; font-size: 14px; color: #d4a23c; text-align: left;
+      font-family: inherit; font-size: 14px; color: var(--text-dim); text-align: left;
     }
-    .disclaimer__toggle:hover { color: #e5b94e; }
+    .disclaimer__toggle:hover { color: var(--text-muted); }
     .disclaimer__icon { width: 16px; height: 16px; flex-shrink: 0; }
     .disclaimer__title { font-weight: 500; }
-    .disclaimer__action {
-      margin-left: auto; font-size: 12px; color: rgba(217, 169, 56, 0.7);
-    }
+    .disclaimer__action { margin-left: auto; font-size: 12px; color: var(--text-dim); }
     .disclaimer__chevron {
       width: 14px; height: 14px; flex-shrink: 0;
-      color: rgba(217, 169, 56, 0.7); transition: transform 0.2s;
+      color: var(--text-dim); transition: transform 0.2s;
     }
     .disclaimer.is-open .disclaimer__chevron { transform: rotate(180deg); }
     .disclaimer__body {
       display: none; padding-bottom: 16px;
-      border-top: 1px solid rgba(217, 169, 56, 0.15);
+      border-top: 1px solid rgba(255,255,255,0.06);
     }
     .disclaimer.is-open .disclaimer__body { display: block; }
-    .disclaimer__body p {
-      font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.7;
-      margin-top: 12px;
-    }
-    .disclaimer__body ul {
-      list-style: disc; padding-left: 20px; margin-top: 8px;
-    }
-    .disclaimer__body li {
-      font-size: 14px; color: rgba(255,255,255,0.70); line-height: 1.7;
-      margin-top: 4px;
-    }
-    .disclaimer__body strong { color: rgba(255,255,255,0.85); }
-
-    @media (max-width: 768px) {
-      .disclaimer__inner { padding-left: 20px; padding-right: 20px; }
-    }
+    .disclaimer__body p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-top: 0.75rem; }
+    .disclaimer__body ul { list-style: disc; padding-left: 1.25rem; margin-top: 0.5rem; }
+    .disclaimer__body li { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-top: 0.25rem; }
+    .disclaimer__body strong { color: var(--text); }
 
     /* ─── Footer ─── */
-    .footer {
-      border-top: 1px solid var(--card-border); padding: 32px 0;
-    }
+    .footer { border-top: 1px solid var(--card-border); padding: 2rem 0; }
     .footer__inner {
-      max-width: 1280px; margin: 0 auto; padding: 0 40px;
+      max-width: 1080px; margin: 0 auto; padding: 0 1.5rem;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .footer a { color: var(--text-dim); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer a { color: var(--text-dim); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
     .footer a:hover { color: var(--text); }
-    .footer span { font-size: 13px; color: var(--text-dim); }
+    .footer span { font-size: 0.8rem; color: var(--text-dim); }
 
     /* ─── Scroll animations ─── */
     .reveal {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    .reveal-d1 { transition-delay: 0.08s; }
-    .reveal-d2 { transition-delay: 0.16s; }
-    .reveal-d3 { transition-delay: 0.24s; }
-    .reveal-d4 { transition-delay: 0.32s; }
-    .reveal-d5 { transition-delay: 0.40s; }
-    .reveal-d6 { transition-delay: 0.48s; }
-    .reveal-d7 { transition-delay: 0.56s; }
+    .reveal-d1 { transition-delay: 0.06s; }
+    .reveal-d2 { transition-delay: 0.12s; }
+    .reveal-d3 { transition-delay: 0.18s; }
+    .reveal-d4 { transition-delay: 0.24s; }
+    .reveal-d5 { transition-delay: 0.30s; }
+    .reveal-d6 { transition-delay: 0.36s; }
 
     /* ─── Responsive ─── */
     @media (max-width: 1024px) {
@@ -548,73 +469,63 @@
       .process-layout { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
-      .container, .hero, .nav { padding-left: 20px; padding-right: 20px; }
-      .footer__inner { padding-left: 20px; padding-right: 20px; }
-      .section { padding: 60px 0; }
+      .container, .nav { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .footer__inner, .disclaimer__inner { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .section { padding: 4rem 0; }
       .nav__links { display: none; }
-      .nav__toggle { display: block; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+      .nav__toggle { display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
       .nav__mobile-menu.is-open {
         display: flex; flex-direction: column;
         position: absolute; top: 100%; left: 0; right: 0;
-        background: rgba(9,21,37,0.95); border-bottom: 1px solid var(--card-border);
-        padding: 20px; gap: 16px; z-index: 50;
+        background: rgba(0,0,0,0.95); backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--card-border);
+        padding: 1.25rem; gap: 1rem; z-index: 50;
       }
-      .nav__mobile-menu .nav__link { font-size: 16px; padding: 8px 0; }
-      .nav__mobile-menu .nav__cta { display: inline-block; text-align: center; margin-top: 8px; }
+      .nav__mobile-menu .nav__link { font-size: 1rem; padding: 0.5rem 0; }
+      .nav__mobile-menu .nav__cta { display: inline-block; text-align: center; margin-top: 0.5rem; }
       .nav { position: relative; }
-      .hero { min-height: auto; padding-top: 100px; padding-bottom: 48px; }
-      .hero h1 { font-size: clamp(28px, 8vw, 40px); }
-      .hero-bg { display: none; }
-      .hero__bottom { flex-direction: column; align-items: flex-start; gap: 24px; }
-      .hero__cta { width: 100%; justify-content: center; }
+      .hero { padding-top: 7rem; padding-bottom: 3.5rem; }
+      .hero h1 { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+      .hero__desc { font-size: 1rem; }
       .bento { grid-template-columns: 1fr; }
-      .bento__featured { min-height: 260px; }
+      .bento__featured { min-height: 240px; }
       .products { grid-template-columns: 1fr; }
       .services { grid-template-columns: 1fr; }
-      .process-layout { grid-template-columns: 1fr; }
-      .process-visual { min-height: 280px; padding: 24px; }
-      .process-visual__terminal { max-width: 100%; }
-      .process-visual__cmd { font-size: 11px; word-break: break-word; }
-      .process-metrics { grid-template-columns: 1fr 1fr; }
       .trust-grid { grid-template-columns: 1fr; }
       .checklist { grid-template-columns: 1fr; }
-      .checklist li { align-items: flex-start; }
-      .checklist__dot { margin-top: 6px; }
-      .cta-terminal-card__cmd { font-size: 12px; word-break: break-word; }
       .faq-grid { grid-template-columns: 1fr; }
-      .onboard-prereq { flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px; }
-      .platform-tab { padding: 10px 16px; font-size: 13px; }
-      .platform-panel { padding: 24px; }
+      .process-visual { min-height: 260px; padding: 1.5rem; }
+      .process-visual__terminal { max-width: 100%; }
+      .process-visual__cmd { font-size: 11px; }
+      .onboard-prereq { flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.5rem; }
+      .platform-tab { padding: 8px 14px; font-size: 13px; }
+      .platform-panel { padding: 1.5rem; }
       .expect-grid { grid-template-columns: 1fr; }
-      .copy-btn { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
-      .footer__inner { flex-direction: column; gap: 12px; text-align: center; }
-      .section-header { margin-bottom: 48px; }
-      .cta-section { padding: 80px 0 60px; }
+      .copy-btn { min-width: 44px; min-height: 44px; }
+      .footer__inner { flex-direction: column; gap: 0.75rem; text-align: center; }
+      .section-header { margin-bottom: 2.5rem; }
+      .cta-section { padding: 4rem 0; }
     }
     @media (max-width: 400px) {
-      .container, .hero, .nav { padding-left: 16px; padding-right: 16px; }
-      .footer__inner { padding-left: 16px; padding-right: 16px; }
-      .section { padding: 48px 0; }
-      .hero { padding-top: 88px; padding-bottom: 40px; }
-      .hero h1 { font-size: 28px; }
-      .hero__desc { font-size: 14px; }
-      .section-title { font-size: 28px; }
-      .section-desc { font-size: 14px; }
-      .bento__featured { padding: 24px; min-height: auto; }
-      .bento__featured h3 { font-size: 22px; }
-      .bento__info { padding: 24px; }
-      .bento__info h3 { font-size: 20px; }
-      .product-card, .service-card, .trust-card, .faq-card { padding: 20px; }
-      .process-step { padding: 24px; }
-      .process-step h3 { font-size: 18px; }
+      .container, .nav, .hero { padding-left: 1rem; padding-right: 1rem; }
+      .footer__inner, .disclaimer__inner { padding-left: 1rem; padding-right: 1rem; }
+      .section { padding: 3rem 0; }
+      .hero { padding-top: 6rem; padding-bottom: 2.5rem; }
+      .hero h1 { font-size: 1.75rem; }
+      .section-title { font-size: 1.75rem; }
+      .bento__featured { padding: 1.5rem; min-height: auto; }
+      .bento__featured h3 { font-size: 1.25rem; }
+      .bento__info { padding: 1.5rem; }
+      .bento__info h3 { font-size: 1.15rem; }
+      .product-card, .service-card, .trust-card, .faq-card { padding: 1.25rem; }
+      .process-step { padding: 1.5rem; }
+      .process-step h3 { font-size: 1.1rem; }
       .process-metrics { grid-template-columns: 1fr; }
-      .cta-section h2 { font-size: 28px; }
-      .cta-terminal-card { padding: 20px; }
+      .cta-terminal-card { padding: 1.25rem; }
       .cta-terminal-card__cmd { font-size: 11px; }
-      .platform-tab { padding: 8px 12px; font-size: 12px; }
-      .platform-panel { padding: 20px; }
-      .platform-step__cmd { font-size: 11px; }
-      .expect-card { padding: 20px; }
+      .platform-tab { padding: 6px 10px; font-size: 12px; }
+      .expect-card { padding: 1.25rem; }
     }
   </style>
 </head>
@@ -624,9 +535,9 @@
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Nav -->
-  <div class="nav-wrap" style="background:rgba(15,29,46,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)">
+  <div class="nav-wrap">
     <nav class="nav">
-      <a href="/" class="nav__brand">Medical Protocol</a>
+      <a href="/" class="nav__brand">medical protocol</a>
       <div class="nav__links">
         <a href="#tools" class="nav__link" data-i18n="nav.tools">Clinical tools</a>
         <a href="#specialties" class="nav__link" data-i18n="nav.specialties">Specialties</a>
@@ -655,28 +566,19 @@
     </nav>
   </div>
 
-  <!-- Hero background -->
-  <div class="hero-bg">
-    <img src="/hero.jpg" alt="Doctors analyzing clinical data" loading="eager">
-  </div>
-
   <!-- Hero -->
   <section class="hero">
-    <div class="hero__content" style="width:100%">
-      <p class="hero__eyebrow reveal" data-i18n="hero.eyebrow">For surgeons, traumatologists, and clinicians</p>
-      <h1 class="reveal reveal-d1" data-i18n="hero.title">
-        Describe what you need. <em>It's built in minutes.</em>
-      </h1>
-      <div class="hero__bottom reveal reveal-d2">
-        <p class="hero__desc" data-i18n="hero.desc">
-          Vital signs monitors, ABG analyzers, patient records, fluid balance trackers, clinical dashboards &mdash; fully functional and ready for real data. No coding. No IT team. All data stays on your machine.
-        </p>
-        <a href="#start" class="hero__cta" data-i18n="hero.cta">
-          Get started
-          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-    </div>
+    <p class="hero__eyebrow reveal" data-i18n="hero.eyebrow">For surgeons, traumatologists, and clinicians</p>
+    <h1 class="reveal reveal-d1" data-i18n="hero.title">
+      Describe what you need. <em>It's built in minutes.</em>
+    </h1>
+    <p class="hero__desc reveal reveal-d2" data-i18n="hero.desc">
+      Vital signs monitors, ABG analyzers, patient records, fluid balance trackers, clinical dashboards &mdash; fully functional and ready for real data. No coding. No IT team. All data stays on your machine.
+    </p>
+    <a href="#start" class="hero__cta reveal reveal-d3" data-i18n="hero.cta">
+      Get started
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
   </section>
 
   <!-- What gets built -->
@@ -689,7 +591,7 @@
       <div class="bento">
         <div class="bento__featured reveal reveal-d1">
           <div>
-            <p style="font-size:13px;color:var(--text-dim);margin-bottom:8px" data-i18n="bento.mostRequested">Most requested</p>
+            <p style="font-size:12px;color:var(--text-dim);margin-bottom:6px" data-i18n="bento.mostRequested">Most requested</p>
             <h3 data-i18n="bento.vitalsTitle">Vital Signs Monitor</h3>
             <p data-i18n="bento.vitalsDesc">Blood pressure, heart rate, SpO2, temperature, and respiratory rate &mdash; with clinical alerts for abnormal values and validated normal ranges.</p>
           </div>
@@ -717,34 +619,28 @@
       </div>
 
       <!-- Product lineup -->
-      <div class="products" style="margin-top:8px">
+      <div class="products" style="margin-top:1rem">
         <div class="product-card reveal reveal-d1">
-          <div class="product-card__dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <h4 data-i18n="product.dashboardTitle">Clinical Dashboard</h4>
           <p data-i18n="product.dashboardDesc">Vitals, records, and calculators on one screen &mdash; see all your patients at a glance.</p>
         </div>
         <div class="product-card reveal reveal-d2">
-          <div class="product-card__dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <h4 data-i18n="product.abgTitle">ABG Analyzer</h4>
           <p data-i18n="product.abgDesc">Enter pH, pCO2, and HCO3 &mdash; get instant disorder detection, compensation status, and anion gap interpretation.</p>
         </div>
         <div class="product-card reveal reveal-d3">
-          <div class="product-card__dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <h4 data-i18n="product.pulseTitle">Pulse Oximetry</h4>
           <p data-i18n="product.pulseDesc">Real-time SpO2 and heart rate display with animated waveforms and desaturation alerts.</p>
         </div>
         <div class="product-card reveal reveal-d4">
-          <div class="product-card__dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <h4 data-i18n="product.bmiTitle">BMI Calculator</h4>
           <p data-i18n="product.bmiDesc">Weight and height in, BMI category out &mdash; with imperial/metric toggle for pre-op assessments.</p>
         </div>
         <div class="product-card reveal reveal-d5">
-          <div class="product-card__dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <h4 data-i18n="product.fluidTitle">Fluid Balance</h4>
           <p data-i18n="product.fluidDesc">Oral, IV, diuresis, insensible losses &mdash; net balance calculated automatically. Enter weight once.</p>
         </div>
         <div class="product-card reveal reveal-d6">
-          <div class="product-card__dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <h4 data-i18n="product.timelineTitle">Clinical Timeline</h4>
           <p data-i18n="product.timelineDesc">Chronological events with duration badges &mdash; surgical times, medication logs, recovery milestones.</p>
         </div>
@@ -811,9 +707,9 @@
             </div>
             <div class="process-visual__line">
               <span class="process-visual__prompt">&gt;</span>
-              <span class="process-visual__cmd">Fetch and follow https://medical-protocol.vercel.app/install</span>
+              <span class="process-visual__cmd">Fetch and follow https://v0-medical-protocol.vercel.app/install</span>
             </div>
-            <button class="copy-btn" style="position:absolute;top:16px;right:16px;background:var(--card);border:1px solid var(--card-border);border-radius:6px;padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center" aria-label="Copy">
+            <button class="copy-btn" style="position:absolute;top:14px;right:14px" aria-label="Copy">
               <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             </button>
           </div>
@@ -829,8 +725,8 @@
             </div>
           </div>
           <div class="process-step reveal reveal-d2">
-            <h3 data-i18n="process.step1Title">Step 1 <span>&mdash; Run the install command</span></h3>
-            <p data-i18n="process.step1Desc">Open your terminal in a project folder and run one command to install any component. Everything is set up automatically &mdash; you never see code or technical details.</p>
+            <h3 data-i18n="process.step1Title">Step 1 <span>&mdash; Open Claude Code</span></h3>
+            <p data-i18n="process.step1Desc">Create a folder on your computer, open your terminal, and type <strong style="color:var(--text)">claude</strong>. Paste the install command. Claude sets everything up automatically &mdash; you never see code or technical details.</p>
           </div>
           <div class="process-metrics reveal reveal-d3">
             <div class="process-metric">
@@ -920,18 +816,18 @@
         </div>
         <div class="faq-card reveal reveal-d6">
           <h4 data-i18n="faq.q6">"What does it cost?"</h4>
-          <p data-i18n="faq.a6">The medical components are free and open source. You need a Next.js project with shadcn/ui to use them. There are no subscriptions, accounts, or cloud services required.</p>
+          <p data-i18n="faq.a6">You need a Claude Code subscription from Anthropic. The medical interfaces themselves are free and open source. Think of it like a tool that understands medicine &mdash; the subscription is for the tool, not the medical features.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Get Started / Onboarding -->
-  <section id="start" class="cta-section section--alt">
+  <section id="start" class="cta-section section section--alt">
     <div class="container">
       <div class="section-header reveal">
         <p class="section-label" data-i18n="onboard.label">Get started</p>
-        <h2 class="section-title" style="margin-bottom:20px" data-i18n="onboard.title">Ready in minutes, <em>not months.</em></h2>
+        <h2 class="section-title" data-i18n="onboard.title">Ready in minutes, <em>not months.</em></h2>
         <p class="section-desc" data-i18n="onboard.desc">Follow these steps from your personal computer. No technical background needed &mdash; we'll walk you through everything.</p>
       </div>
 
@@ -942,7 +838,7 @@
         </div>
         <div class="onboard-prereq__text">
           <h3 data-i18n="onboard.prereqTitle">Before you start</h3>
-          <p data-i18n="onboard.prereqDesc">You need a Next.js project with <a href="https://ui.shadcn.com">shadcn/ui</a> initialized. If someone on your team can set that up, the rest is just one install command per component. The medical tools are free.</p>
+          <p data-i18n="onboard.prereqDesc">You need a <a href="https://claude.ai/download">Claude Code subscription</a> from Anthropic. It's a desktop tool that understands clinical language and builds interfaces for you. The medical tools themselves are free.</p>
         </div>
       </div>
 
@@ -974,16 +870,16 @@
           <div class="platform-step">
             <span class="platform-step__num">3</span>
             <div class="platform-step__content">
-              <div class="platform-step__title" data-i18n="step.startClaude">Set up the project</div>
-              <div class="platform-step__desc" data-i18n="step.startClaudeDesc">Run these commands to create a new project. If you already have a project, skip to step 4.</div>
-              <span class="platform-step__cmd">npx create-next-app@latest . --yes && npx shadcn@latest init -d</span>
+              <div class="platform-step__title" data-i18n="step.startClaude">Start Claude Code</div>
+              <div class="platform-step__desc" data-i18n="step.startClaudeDesc">Type this and press Enter. If it's your first time, it will ask you to sign in with your Anthropic account.</div>
+              <span class="platform-step__cmd">claude</span>
             </div>
           </div>
           <div class="platform-step">
             <span class="platform-step__num">4</span>
             <div class="platform-step__content">
-              <div class="platform-step__title" data-i18n="step.pasteCmd">Install a component</div>
-              <div class="platform-step__desc" data-i18n="step.pasteCmdDesc">Run the install command from the box below to add any medical component to your project. All dependencies are handled automatically.</div>
+              <div class="platform-step__title" data-i18n="step.pasteCmd">Paste the install command</div>
+              <div class="platform-step__desc" data-i18n="step.pasteCmdDesc">Once Claude is running and you see a text prompt, paste the command from the box below. Claude takes over from here.</div>
             </div>
           </div>
         </div>
@@ -1008,16 +904,16 @@
           <div class="platform-step">
             <span class="platform-step__num">3</span>
             <div class="platform-step__content">
-              <div class="platform-step__title" data-i18n="step.startClaude">Set up the project</div>
-              <div class="platform-step__desc" data-i18n="step.startClaudeDesc">Run these commands to create a new project. If you already have a project, skip to step 4.</div>
-              <span class="platform-step__cmd">npx create-next-app@latest . --yes && npx shadcn@latest init -d</span>
+              <div class="platform-step__title" data-i18n="step.startClaude">Start Claude Code</div>
+              <div class="platform-step__desc" data-i18n="step.startClaudeDesc">Type this and press Enter. If it's your first time, it will ask you to sign in with your Anthropic account.</div>
+              <span class="platform-step__cmd">claude</span>
             </div>
           </div>
           <div class="platform-step">
             <span class="platform-step__num">4</span>
             <div class="platform-step__content">
-              <div class="platform-step__title" data-i18n="step.pasteCmd">Install a component</div>
-              <div class="platform-step__desc" data-i18n="step.pasteCmdDesc">Run the install command from the box below to add any medical component to your project. All dependencies are handled automatically.</div>
+              <div class="platform-step__title" data-i18n="step.pasteCmd">Paste the install command</div>
+              <div class="platform-step__desc" data-i18n="step.pasteCmdDesc">Once Claude is running and you see a text prompt, paste the command from the box below. Claude takes over from here.</div>
             </div>
           </div>
         </div>
@@ -1042,16 +938,16 @@
           <div class="platform-step">
             <span class="platform-step__num">3</span>
             <div class="platform-step__content">
-              <div class="platform-step__title" data-i18n="step.startClaude">Set up the project</div>
-              <div class="platform-step__desc" data-i18n="step.startClaudeDesc">Run these commands to create a new project. If you already have a project, skip to step 4.</div>
-              <span class="platform-step__cmd">npx create-next-app@latest . --yes && npx shadcn@latest init -d</span>
+              <div class="platform-step__title" data-i18n="step.startClaude">Start Claude Code</div>
+              <div class="platform-step__desc" data-i18n="step.startClaudeDesc">Type this and press Enter. If it's your first time, it will ask you to sign in with your Anthropic account.</div>
+              <span class="platform-step__cmd">claude</span>
             </div>
           </div>
           <div class="platform-step">
             <span class="platform-step__num">4</span>
             <div class="platform-step__content">
-              <div class="platform-step__title" data-i18n="step.pasteCmd">Install a component</div>
-              <div class="platform-step__desc" data-i18n="step.pasteCmdDesc">Run the install command from the box below to add any medical component to your project. All dependencies are handled automatically.</div>
+              <div class="platform-step__title" data-i18n="step.pasteCmd">Paste the install command</div>
+              <div class="platform-step__desc" data-i18n="step.pasteCmdDesc">Once Claude is running and you see a text prompt, paste the command from the box below. Claude takes over from here.</div>
             </div>
           </div>
         </div>
@@ -1059,14 +955,14 @@
 
       <!-- Install command -->
       <div class="onboard-command reveal reveal-d3">
-        <p class="onboard-command__label" data-i18n="onboard.cmdLabel">Copy this command and run it in your project folder</p>
+        <p class="onboard-command__label" data-i18n="onboard.cmdLabel">Copy this command and paste it into Claude Code</p>
         <div class="cta-terminal-card" onclick="copyCommand(this)">
           <div class="cta-terminal-card__bar">
             <span class="cta-terminal-card__dot"></span>
             <span class="cta-terminal-card__dot"></span>
             <span class="cta-terminal-card__dot"></span>
           </div>
-          <p class="cta-terminal-card__cmd">npx shadcn@latest add https://medical-protocol.vercel.app/medical-protocol/r/vital-signs.json</p>
+          <p class="cta-terminal-card__cmd">Fetch and follow https://v0-medical-protocol.vercel.app/install</p>
           <button class="copy-btn" aria-label="Copy command" data-i18n-aria="copy.ariaLabel">
             <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
           </button>
@@ -1183,8 +1079,8 @@
         'process.title': 'Three steps. <em>Zero code.</em>',
         'process.desc': 'If you can describe what you need to a colleague, you can build it. No technical knowledge required.',
         'process.headerTitle': 'From description to working interface',
-        'process.step1Title': 'Step 1 <span>&mdash; Run the install command</span>',
-        'process.step1Desc': 'Open your terminal in a project folder and run one command to install any component. Everything is set up automatically &mdash; you never see code or technical details.',
+        'process.step1Title': 'Step 1 <span>&mdash; Open Claude Code</span>',
+        'process.step1Desc': 'Create a folder on your computer, open your terminal, and type <strong style="color:var(--text)">claude</strong>. Paste the install command. Claude sets everything up automatically &mdash; you never see code or technical details.',
         'process.metricTimeLabel': 'Ready in',
         'process.metricTimeValue': '&lt; 5 minutes',
         'process.metricTestsLabel': 'Clinical tests',
@@ -1217,12 +1113,12 @@
         'faq.q5': '"Do I need IT approval?"',
         'faq.a5': 'Not for your personal laptop. It runs locally and stores data only on your machine. If your department later wants to adopt it officially, the architecture makes it straightforward to integrate with institutional systems.',
         'faq.q6': '"What does it cost?"',
-        'faq.a6': 'The medical components are free and open source. You need a Next.js project with shadcn/ui to use them. There are no subscriptions, accounts, or cloud services required.',
+        'faq.a6': 'You need a Claude Code subscription from Anthropic. The medical interfaces themselves are free and open source. Think of it like a tool that understands medicine &mdash; the subscription is for the tool, not the medical features.',
         'onboard.label': 'Get started',
         'onboard.title': 'Ready in minutes, <em>not months.</em>',
         'onboard.desc': 'Follow these steps from your personal computer. No technical background needed &mdash; we\'ll walk you through everything.',
         'onboard.prereqTitle': 'Before you start',
-        'onboard.prereqDesc': 'You need a Next.js project with <a href="https://ui.shadcn.com">shadcn/ui</a> initialized. If someone on your team can set that up, the rest is just one install command per component. The medical tools are free.',
+        'onboard.prereqDesc': 'You need a <a href="https://claude.ai/download">Claude Code subscription</a> from Anthropic. It\'s a desktop tool that understands clinical language and builds interfaces for you. The medical tools themselves are free.',
         'step.mac1Title': 'Open the terminal',
         'step.mac1Desc': 'Press <strong>Cmd + Space</strong> to open Spotlight, type <strong>Terminal</strong>, and press Enter. A window with a text cursor will appear &mdash; this is where you\'ll type commands.',
         'step.win1Title': 'Open the terminal',
@@ -1231,11 +1127,11 @@
         'step.linux1Desc': 'Press <strong>Ctrl + Alt + T</strong> on most distributions, or find "Terminal" in your applications menu. A window with a text cursor will appear.',
         'step.createFolder': 'Create a project folder',
         'step.createFolderDesc': 'Type this and press Enter. It creates a folder called "clinic" on your Desktop and moves into it.',
-        'step.startClaude': 'Set up the project',
-        'step.startClaudeDesc': 'Run these commands to create a new project. If you already have a project, skip to step 4.',
-        'step.pasteCmd': 'Install a component',
-        'step.pasteCmdDesc': 'Run the install command from the box below to add any medical component to your project. All dependencies are handled automatically.',
-        'onboard.cmdLabel': 'Copy this command and run it in your project folder',
+        'step.startClaude': 'Start Claude Code',
+        'step.startClaudeDesc': 'Type this and press Enter. If it\'s your first time, it will ask you to sign in with your Anthropic account.',
+        'step.pasteCmd': 'Paste the install command',
+        'step.pasteCmdDesc': 'Once Claude is running and you see a text prompt, paste the command from the box below. Claude takes over from here.',
+        'onboard.cmdLabel': 'Copy this command and paste it into Claude Code',
         'copy.ariaLabel': 'Copy command',
         'expect.title': 'What happens after you paste the command',
         'expect.step1Title': 'Claude sets up your project',
@@ -1305,8 +1201,8 @@
         'process.title': 'Tres pasos. <em>Cero código.</em>',
         'process.desc': 'Si puede describir lo que necesita a un colega, puede construirlo. No se requieren conocimientos técnicos.',
         'process.headerTitle': 'De la descripción a la interfaz funcional',
-        'process.step1Title': 'Paso 1 <span>&mdash; Ejecute el comando de instalación</span>',
-        'process.step1Desc': 'Abra su terminal en una carpeta de proyecto y ejecute un comando para instalar cualquier componente. Todo se configura automáticamente &mdash; usted nunca ve código ni detalles técnicos.',
+        'process.step1Title': 'Paso 1 <span>&mdash; Abra Claude Code</span>',
+        'process.step1Desc': 'Cree una carpeta en su computadora, abra su terminal y escriba <strong style="color:var(--text)">claude</strong>. Pegue el comando de instalación. Claude configura todo automáticamente &mdash; usted nunca ve código ni detalles técnicos.',
         'process.metricTimeLabel': 'Listo en',
         'process.metricTimeValue': '&lt; 5 minutos',
         'process.metricTestsLabel': 'Pruebas clínicas',
@@ -1339,12 +1235,12 @@
         'faq.q5': '"¿Necesito aprobación de sistemas?"',
         'faq.a5': 'No para su computadora personal. Se ejecuta localmente y almacena datos solo en su máquina. Si su departamento luego quiere adoptarlo oficialmente, la arquitectura facilita la integración con sistemas institucionales.',
         'faq.q6': '"¿Cuánto cuesta?"',
-        'faq.a6': 'Los componentes médicos son gratuitos y de código abierto. Necesita un proyecto Next.js con shadcn/ui para usarlos. No se requieren suscripciones, cuentas ni servicios en la nube.',
+        'faq.a6': 'Necesita una suscripción a Claude Code de Anthropic. Las interfaces médicas en sí son gratuitas y de código abierto. Piénselo como una herramienta que entiende medicina &mdash; la suscripción es por la herramienta, no por las funciones médicas.',
         'onboard.label': 'Comenzar',
         'onboard.title': 'Listo en minutos, <em>no en meses.</em>',
         'onboard.desc': 'Siga estos pasos desde su computadora personal. No necesita conocimientos técnicos &mdash; le guiaremos en todo.',
         'onboard.prereqTitle': 'Antes de comenzar',
-        'onboard.prereqDesc': 'Necesita un proyecto Next.js con <a href="https://ui.shadcn.com">shadcn/ui</a> inicializado. Si alguien de su equipo puede configurarlo, el resto es solo un comando de instalación por componente. Las herramientas médicas son gratuitas.',
+        'onboard.prereqDesc': 'Necesita una <a href="https://claude.ai/download">suscripción a Claude Code</a> de Anthropic. Es una herramienta de escritorio que entiende lenguaje clínico y construye interfaces para usted. Las herramientas médicas en sí son gratuitas.',
         'step.mac1Title': 'Abra la terminal',
         'step.mac1Desc': 'Presione <strong>Cmd + Espacio</strong> para abrir Spotlight, escriba <strong>Terminal</strong> y presione Enter. Aparecerá una ventana con un cursor de texto &mdash; aquí es donde escribirá los comandos.',
         'step.win1Title': 'Abra la terminal',
@@ -1353,11 +1249,11 @@
         'step.linux1Desc': 'Presione <strong>Ctrl + Alt + T</strong> en la mayoría de distribuciones, o busque "Terminal" en su menú de aplicaciones. Aparecerá una ventana con un cursor de texto.',
         'step.createFolder': 'Cree una carpeta de proyecto',
         'step.createFolderDesc': 'Escriba esto y presione Enter. Crea una carpeta llamada "clinic" en su Escritorio y se mueve a ella.',
-        'step.startClaude': 'Configure el proyecto',
-        'step.startClaudeDesc': 'Ejecute estos comandos para crear un nuevo proyecto. Si ya tiene un proyecto, salte al paso 4.',
-        'step.pasteCmd': 'Instale un componente',
-        'step.pasteCmdDesc': 'Ejecute el comando de instalación del recuadro de abajo para agregar cualquier componente médico a su proyecto. Todas las dependencias se manejan automáticamente.',
-        'onboard.cmdLabel': 'Copie este comando y ejecútelo en su carpeta de proyecto',
+        'step.startClaude': 'Inicie Claude Code',
+        'step.startClaudeDesc': 'Escriba esto y presione Enter. Si es su primera vez, le pedirá que inicie sesión con su cuenta de Anthropic.',
+        'step.pasteCmd': 'Pegue el comando de instalación',
+        'step.pasteCmdDesc': 'Una vez que Claude esté ejecutándose y vea un campo de texto, pegue el comando del recuadro de abajo. Claude se encarga del resto.',
+        'onboard.cmdLabel': 'Copie este comando y péguelo en Claude Code',
         'copy.ariaLabel': 'Copiar comando',
         'expect.title': 'Qué sucede después de pegar el comando',
         'expect.step1Title': 'Claude configura su proyecto',
@@ -1385,42 +1281,26 @@
     function setLang(lang) {
       if (!translations[lang]) return;
       currentLang = lang;
-
-      // Update all data-i18n elements (innerHTML)
       document.querySelectorAll('[data-i18n]').forEach(function(el) {
         var key = el.getAttribute('data-i18n');
-        if (translations[lang][key] !== undefined) {
-          el.innerHTML = translations[lang][key];
-        }
+        if (translations[lang][key] !== undefined) el.innerHTML = translations[lang][key];
       });
-
-      // Update meta description (content attribute)
       var metaDesc = document.querySelector('[data-i18n-content="meta.description"]');
       if (metaDesc && translations[lang]['meta.description']) {
         metaDesc.setAttribute('content', translations[lang]['meta.description']);
       }
-
-      // Update html lang attribute
       document.documentElement.lang = lang;
-
-      // Update aria-labels
       document.querySelectorAll('[data-i18n-aria]').forEach(function(el) {
         var key = el.getAttribute('data-i18n-aria');
-        if (translations[lang][key] !== undefined) {
-          el.setAttribute('aria-label', translations[lang][key]);
-        }
+        if (translations[lang][key] !== undefined) el.setAttribute('aria-label', translations[lang][key]);
       });
-
-      // Toggle active class on language buttons
       document.querySelectorAll('.lang-btn').forEach(function(btn) {
         btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
       });
-
-      // Save preference
       localStorage.setItem('lang', lang);
     }
 
-    // ─── Auto-detect language on load ───
+    // Auto-detect language
     (function() {
       var saved = localStorage.getItem('lang');
       if (saved && translations[saved]) { setLang(saved); return; }
@@ -1448,7 +1328,7 @@
 
     // Copy command
     function copyCommand(el) {
-      var cmd = 'Fetch and follow https://medical-protocol.vercel.app/install';
+      var cmd = 'Fetch and follow https://v0-medical-protocol.vercel.app/install';
       navigator.clipboard.writeText(cmd).then(function() {
         var btn = el.querySelector('.copy-btn');
         if (!btn) return;

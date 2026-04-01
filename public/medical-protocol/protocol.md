@@ -27,12 +27,12 @@ The doctor is using v0.dev to build their clinical interface. You (v0's Claude) 
 
 ## Component Registry
 
-Registry: https://medical-protocol.vercel.app/medical-protocol/r/
+Registry: https://v0-medical-protocol.vercel.app/medical-protocol/r/
 
 Available: vital-signs, clinical-notes, acid-base, bmi-calculator, water-balance, telemonitoring, timeline, layout-disclaimer, medical-disclaimer
 
 To add a component, fetch its registry JSON:
-https://medical-protocol.vercel.app/medical-protocol/r/{component}.json
+https://v0-medical-protocol.vercel.app/medical-protocol/r/{component}.json
 
 ---
 

@@ -5,7 +5,7 @@
   "title": "Pulse Oximetry Monitor",
   "description": "Real-time pulse oximetry display with animated heartbeat, BPM, and SpO2 readings. Input-only: pass bpm, spo2, and isBeating props. Includes a simulator component for demo/testing. All data stays in the browser; nothing is sent to a server.",
   "registryDependencies": [
-    "https://medical-protocol.vercel.app/medical-protocol/r/medical-disclaimer.json"
+    "https://v0-medical-protocol.vercel.app/medical-protocol/r/medical-disclaimer.json"
   ],
   "files": [
     {

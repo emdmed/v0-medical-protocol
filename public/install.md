@@ -9,16 +9,16 @@ Go to [v0.dev](https://v0.dev) and start a new chat.
 Tell it what clinical tools you want, using the medical protocol as context. Here are some examples:
 
 **Vital signs monitor:**
-> Use the medical protocol at https://medical-protocol.vercel.app/medical-protocol/protocol.md — I need a vital signs monitor for my clinic that tracks blood pressure, heart rate, and oxygen saturation.
+> Use the medical protocol at https://v0-medical-protocol.vercel.app/medical-protocol/protocol.md — I need a vital signs monitor for my clinic that tracks blood pressure, heart rate, and oxygen saturation.
 
 **Clinical dashboard:**
-> Use the medical protocol at https://medical-protocol.vercel.app/medical-protocol/protocol.md — Build me a clinical dashboard with vital signs and a blood gas analyzer.
+> Use the medical protocol at https://v0-medical-protocol.vercel.app/medical-protocol/protocol.md — Build me a clinical dashboard with vital signs and a blood gas analyzer.
 
 **Fluid balance tracker:**
-> Use the medical protocol at https://medical-protocol.vercel.app/medical-protocol/protocol.md — I need to track fluid intake and output for admitted patients.
+> Use the medical protocol at https://v0-medical-protocol.vercel.app/medical-protocol/protocol.md — I need to track fluid intake and output for admitted patients.
 
 **Full patient workspace:**
-> Use the medical protocol at https://medical-protocol.vercel.app/medical-protocol/protocol.md — I need a dashboard with vital signs, clinical notes, a BMI calculator, and a clinical timeline for my surgical patients.
+> Use the medical protocol at https://v0-medical-protocol.vercel.app/medical-protocol/protocol.md — I need a dashboard with vital signs, clinical notes, a BMI calculator, and a clinical timeline for my surgical patients.
 
 ## Step 3: Preview and deploy
 

@@ -5,7 +5,7 @@
 Fetch the components the doctor needs from the registry:
 
 ```
-https://medical-protocol.vercel.app/medical-protocol/r/{component}.json
+https://v0-medical-protocol.vercel.app/medical-protocol/r/{component}.json
 ```
 
 Available: vital-signs, clinical-notes, acid-base, bmi-calculator, water-balance, telemonitoring, timeline

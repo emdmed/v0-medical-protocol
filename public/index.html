@@ -12,148 +12,213 @@
   <meta name="twitter:title" content="medical protocol">
   <meta name="twitter:description" content="Clinical interfaces built by describing what you need.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+  <link rel="preconnect" href="https://cdn.vercel-insights.com">
   <style>
+    @font-face {
+      font-family: 'Geist Sans';
+      src: url('https://cdn.vercel-insights.com/v1/speed-insights') format('woff2');
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
-      background: #f8fafb;
-      color: #37474f;
+      font-family: 'Geist Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #000;
+      color: #ededed;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 2rem 1.5rem;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    main { max-width: 600px; width: 100%; }
 
-    .header {
-      margin-bottom: 2.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid #cfd8dc;
+    main {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 8rem 0 6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
     h1 {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #1a2a33;
-      letter-spacing: 0.04em;
-    }
-    .subtitle {
-      font-size: 0.75rem;
-      color: #78909c;
-      margin-top: 0.3rem;
+      font-size: 4rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
     }
 
-    section { margin-bottom: 1.8rem; }
-    h2 {
-      font-size: 0.65rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #78909c;
-      margin-bottom: 0.5rem;
-      padding-bottom: 0.3rem;
-      border-bottom: 1px solid #cfd8dc;
+    .subtitle {
+      font-size: 1.25rem;
+      color: #888;
+      margin-top: 1.25rem;
+      font-weight: 400;
     }
 
     .cta {
-      margin-bottom: 2.5rem;
-      padding: 1.2rem;
-      background: #1a2a33;
-      border-radius: 6px;
-      text-align: center;
-    }
-    .cta a {
-      color: #e0f2f1;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-    .cta a:hover { color: #80cbc4; }
-    .cta .cta-sub {
-      font-size: 0.65rem;
-      color: #78909c;
-      margin-top: 0.4rem;
+      margin-top: 3rem;
     }
 
+    .cta a {
+      display: inline-block;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.75rem 2rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      background: transparent;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      letter-spacing: -0.01em;
+    }
+
+    .cta a:hover {
+      border-color: rgba(255,255,255,0.6);
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+
+    .cta-sub {
+      font-size: 0.875rem;
+      color: #666;
+      margin-top: 0.75rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    h2 {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #666;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Component grid */
     .tools {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
-      margin-bottom: 1.8rem;
-    }
-    .tool {
-      padding: 0.7rem 0.8rem;
-      background: #eceff1;
-      border: 1px solid #cfd8dc;
-      border-radius: 4px;
-    }
-    .tool-name {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #1a2a33;
-      margin-bottom: 0.2rem;
-    }
-    .tool-desc {
-      font-size: 0.65rem;
-      color: #78909c;
-      line-height: 1.4;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
     }
 
-    .steps {
-      margin-bottom: 1.8rem;
+    .tool {
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
+
+    .tool:hover {
+      border-color: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .tool-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ededed;
+      margin-bottom: 0.4rem;
+    }
+
+    .tool-desc {
+      font-size: 0.875rem;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
     .step {
       display: flex;
-      gap: 0.7rem;
-      margin-bottom: 0.8rem;
+      gap: 1.25rem;
       align-items: baseline;
     }
+
     .step-num {
-      font-size: 0.7rem;
+      font-size: 1.25rem;
       font-weight: 600;
-      color: #90a4ae;
+      color: #444;
       flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
+
     .step-text {
-      font-size: 0.75rem;
-      color: #546e7a;
+      font-size: 1.05rem;
+      color: #999;
+      line-height: 1.6;
     }
 
+    /* Privacy */
     .privacy-note {
-      padding: 0.8rem 1rem;
-      background: #e8f5e9;
-      border: 1px solid #c8e6c9;
-      border-radius: 4px;
-      font-size: 0.72rem;
-      color: #2e7d32;
-      margin-bottom: 1.8rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: #888;
+      margin: 5rem 0;
+      text-align: center;
     }
 
+    /* Footer */
     .footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid #cfd8dc;
-      font-size: 0.65rem;
-      color: #90a4ae;
+      padding: 3rem 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #444;
     }
 
-    @media (max-width: 500px) {
-      body { padding: 1.5rem 1rem; }
-      .tools { grid-template-columns: 1fr; }
+    /* Responsive */
+    @media (min-width: 1024px) {
+      .tools {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 5rem 0 4rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      .subtitle {
+        font-size: 1.05rem;
+      }
+      .tools {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 3.5rem 0;
+      }
     }
   </style>
 </head>
 <body>
   <main>
-    <div class="header">
+    <div class="hero">
       <h1>medical protocol</h1>
       <p class="subtitle">clinical tools built by describing what you need</p>
-    </div>
-
-    <div class="cta">
-      <a href="https://v0.dev/chat?q=Use+the+medical+protocol+at+https%3A%2F%2Fmedical-protocol.vercel.app%2Fmedical-protocol%2Fprotocol.md+to+build+a+clinical+interface.+Ask+me+what+I+need.">Open in v0.dev</a>
-      <p class="cta-sub">Describe what you need — get a working interface</p>
+      <div class="cta">
+        <a href="https://v0.dev/chat?q=Use+the+medical+protocol+at+https%3A%2F%2Fv0-medical-protocol.vercel.app%2Fmedical-protocol%2Fprotocol.md+to+build+a+clinical+interface.+Ask+me+what+I+need.">Open in v0.dev</a>
+        <p class="cta-sub">Describe what you need — get a working interface</p>
+      </div>
     </div>
 
     <section>
@@ -198,15 +263,15 @@
       <h2>how it works</h2>
       <div class="steps">
         <div class="step">
-          <span class="step-num">1.</span>
+          <span class="step-num">1</span>
           <span class="step-text">Open v0.dev and describe what you need in clinical language</span>
         </div>
         <div class="step">
-          <span class="step-num">2.</span>
+          <span class="step-num">2</span>
           <span class="step-text">Answer a few clinical questions — which vital signs, what patient setting, what tools</span>
         </div>
         <div class="step">
-          <span class="step-num">3.</span>
+          <span class="step-num">3</span>
           <span class="step-text">Get a working interface you can use immediately — open it on any device</span>
         </div>
       </div>

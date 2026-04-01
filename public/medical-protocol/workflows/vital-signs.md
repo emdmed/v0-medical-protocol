@@ -3,7 +3,7 @@
 ## Registry
 
 ```
-https://medical-protocol.vercel.app/medical-protocol/r/vital-signs.json
+https://v0-medical-protocol.vercel.app/medical-protocol/r/vital-signs.json
 ```
 
 ## Phase 1: Clinical Requirements

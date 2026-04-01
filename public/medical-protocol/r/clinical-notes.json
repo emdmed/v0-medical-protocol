@@ -15,10 +15,10 @@
     "scroll-area",
     "alert-dialog",
     "badge",
-    "https://medical-protocol.vercel.app/medical-protocol/r/water-balance.json",
-    "https://medical-protocol.vercel.app/medical-protocol/r/acid-base.json",
-    "https://medical-protocol.vercel.app/medical-protocol/r/bmi-calculator.json",
-    "https://medical-protocol.vercel.app/medical-protocol/r/medical-disclaimer.json"
+    "https://v0-medical-protocol.vercel.app/medical-protocol/r/water-balance.json",
+    "https://v0-medical-protocol.vercel.app/medical-protocol/r/acid-base.json",
+    "https://v0-medical-protocol.vercel.app/medical-protocol/r/bmi-calculator.json",
+    "https://v0-medical-protocol.vercel.app/medical-protocol/r/medical-disclaimer.json"
   ],
   "files": [
     {

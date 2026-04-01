@@ -3,7 +3,7 @@
 ## Registry
 
 ```
-https://medical-protocol.vercel.app/medical-protocol/r/timeline.json
+https://v0-medical-protocol.vercel.app/medical-protocol/r/timeline.json
 ```
 
 ## Phase 1: Clinical Requirements

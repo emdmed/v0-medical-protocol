@@ -29,7 +29,7 @@ Silently determine which parts need to change:
 2. **Read the component documentation** to understand its props, usage, and integration points before making changes.
 3. **If the doctor requests a component that isn't included yet**, add it from the registry:
    ```
-   https://medical-protocol.vercel.app/medical-protocol/r/{component-name}.json
+   https://v0-medical-protocol.vercel.app/medical-protocol/r/{component-name}.json
    ```
 4. **If the doctor requests a feature that doesn't exist as a registry component** (e.g., a medication tracker, lab results viewer, scheduling system), build it from scratch:
    - Follow the patterns established in the existing project code
